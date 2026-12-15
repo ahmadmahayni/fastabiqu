@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>فاستبقوا الخيرات</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--g:#0f5132;--g2:#16794a;--g3:#e7f4ec;--gold:#c99a2e;--gold2:#fbf3dc;--ink:#1d2621;--mute:#6b7a71;--line:#e3e9e5;--bg:#f6f8f6;--red:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Geeza Pro","Noto Naskh Arabic",Arial,sans-serif;font-size:17px}
+button,input,select{font:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 110px}
+header.top{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;padding:22px 18px 26px;border-radius:0 0 26px 26px;margin:0 -14px 16px}
+.brand{font-size:26px;font-weight:800;letter-spacing:.3px}
+.sub{opacity:.85;font-size:14px;margin-top:4px}
+.hijri{display:inline-block;background:rgba(255,255,255,.15);border-radius:20px;padding:3px 12px;font-size:13px;margin-top:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+.card h3 .pts{margin-inline-start:auto;font-size:13px;color:var(--g2);background:var(--g3);border-radius:12px;padding:2px 10px;font-weight:600}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:700;background:var(--g);color:#fff;cursor:pointer;margin-top:10px}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.small{display:inline-block;width:auto;padding:9px 14px;font-size:15px;margin:4px}
+.btn:disabled{opacity:.5}
+.link{background:none;border:0;color:var(--g2);text-decoration:underline;cursor:pointer;padding:8px;font-size:15px}
+label.f{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
+input.in,select.in{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:18px;background:#fff}
+input.in:focus,select.in:focus{outline:none;border-color:var(--g2)}
+.pin{letter-spacing:10px;text-align:center;font-size:24px}
+.err{color:var(--red);font-size:15px;margin-top:10px;min-height:1px}
+.ok{color:var(--g2)}
+.tabs{display:flex;background:var(--g3);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:700;color:var(--g);cursor:pointer}
+.tabs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stats{display:flex;gap:10px;margin-top:16px}
+.stat{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;opacity:.85}
+.row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .nm{flex:1;font-weight:600}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:8px 12px;font-size:15px;cursor:pointer;min-width:74px;color:var(--mute)}
+.chip.on{background:var(--g2);border-color:var(--g2);color:#fff}
+.chip.on.j{background:var(--gold);border-color:var(--gold)}
+.tog{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;user-select:none}
+.tog .box{width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-size:18px;color:#fff;flex:none}
+.tog.on{border-color:var(--g2);background:var(--g3)}
+.tog.on .box{background:var(--g2);border-color:var(--g2)}
+.tog .t{flex:1}
+.tog small{display:block;color:var(--mute);font-size:13px}
+.tog.dis{opacity:.45;pointer-events:none}
+.step{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0}
+.step button{width:54px;height:54px;border-radius:50%;border:0;background:var(--g3);color:var(--g);font-size:30px;font-weight:700;cursor:pointer}
+.step .v{font-size:40px;font-weight:800;min-width:70px;text-align:center}
+.hint{color:var(--mute);font-size:14px;text-align:center}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .in2{max-width:520px;margin:0 auto}
+.prog{height:12px;background:var(--g3);border-radius:8px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--gold));border-radius:8px;transition:width .3s}
+.bar .l{display:flex;justify-content:space-between;font-size:14px}
+.bar .l b{font-size:18px;color:var(--g)}
+.day{display:flex;gap:8px;margin-bottom:14px}
+.day button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700;color:var(--mute);cursor:pointer}
+.day button.on{border-color:var(--g);color:var(--g);background:var(--g3)}
+.rk{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px solid var(--line)}
+.rk:first-child{border-top:0}
+.rk .n{width:34px;height:34px;border-radius:50%;background:var(--g3);color:var(--g);display:grid;place-items:center;font-weight:800;flex:none}
+.rk.m1 .n{background:#f5d76e;color:#6b4e00}.rk.m2 .n{background:#dfe3e6;color:#4a5560}.rk.m3 .n{background:#ecc29a;color:#6b3a12}
+.rk .nm{flex:1;font-weight:600}
+.rk .p{font-weight:800;color:var(--g)}
+.rk.me{background:var(--gold2);border-radius:12px}
+.muted{color:var(--mute);font-size:14px}
+.codebox{font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;background:var(--gold2);border-radius:14px;padding:12px;color:#6b4e00;direction:ltr}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:.92}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:8}
+.sheet .c{background:#fff;width:100%;max-width:520px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.ayah{text-align:center;color:var(--g);font-size:20px;margin:18px 0 6px;font-weight:700}
+.center{text-align:center}
+.hide{display:none}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--g3);border-top-color:var(--g2);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:middle}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+// ---------- config ----------
+const SUPA_URL = "__SUPA_URL__";
+const SUPA_KEY = "__SUPA_KEY__";
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const AR = "٠١٢٣٤٥٦٧٨٩";
+const latin = s => String(s||"").replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const num = n => Number(n||0).toLocaleString("ar-EG");
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today = () => iso(new Date());
+const yday = () => { const d = new Date(); d.setDate(d.getDate()-1); return iso(d); };
+function hijri(dstr){ try{ const [y,m,d]=dstr.split("-").map(Number); return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date(y,m-1,d,12)); }catch(e){ return ""; } }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1800); }
+const store = { get(){ try{return JSON.parse(localStorage.getItem("fk")||"null")}catch(e){return null} }, set(v){ localStorage.setItem("fk", JSON.stringify(v)) }, clear(){ localStorage.removeItem("fk") } };
+const ERR = {BAD_PIN:"الرمز السري غير صحيح", NO_HALAQA:"رمز الحلقة غير صحيح", NAME_TAKEN:"هذا الاسم مسجّل في الحلقة. اختر «عندي حساب»", BAD_PIN_FORMAT:"الرمز السري ٤ أرقام", BAD_NAME:"اكتب اسمك الكامل", BAD_ADMIN:"رمز الإدارة غير صحيح", BAD_DAY:"لا يمكن التعديل على هذا اليوم"};
+async function rpc(fn, args){
+  const h = {"Content-Type":"application/json", apikey: SUPA_KEY};
+  if (SUPA_KEY.startsWith("eyJ")) h.Authorization = "Bearer " + SUPA_KEY;
+  let r;
+  try { r = await fetch(SUPA_URL + "/rest/v1/rpc/" + fn, {method:"POST", headers:h, body: JSON.stringify(args)}); }
+  catch(e){ throw new Error("تعذّر الاتصال. تأكد من الإنترنت وحاول مجددًا"); }
+  const j = await r.json().catch(()=>null);
+  if (!r.ok){ const m = j && j.message || ""; throw new Error(ERR[m] || "حدث خطأ، حاول مجددًا"); }
+  return j;
+}
+const params = new URLSearchParams(location.search);
+
+// ---------- scoring (mirror of the server) ----------
+const RAMADAN = "2027-02-08", SHAABAN = "2027-01-10";
+const mult = d => d >= RAMADAN ? 2 : d >= SHAABAN ? 1.5 : 1;
+const qtarget = s => ({"ابتدائي":1,"متوسط":2,"ثانوي":3,"جامعي":4})[s] || 5;
+const noFast = d => d === "2027-02-06" || d === "2027-02-07";
+function basePoints(x, stage, d){
+  let p = 0;
+  for (let i=0;i<5;i++){ if (x.p[i]) p += 4; if (x.p[i] && x.j[i]) p += 2; }
+  const q = Math.max(0, x.q|0), t = qtarget(stage);
+  p += Math.round(20 * Math.min(q,t) / t) + Math.min(Math.max(q-t,0)*2, 10);
+  if (x.am) p += 5; if (x.pm) p += 5; if (x.z) p += 5;
+  if (d >= RAMADAN){ if (x.tr) p += 15; if (stage==="ابتدائي" && x.s) p += 15; }
+  else if (!noFast(d) && x.s) p += 15;
+  return p;
+}
+const GOAL = 60;
+const blank = () => ({p:[false,false,false,false,false], j:[false,false,false,false,false], q:0, am:false, pm:false, z:false, s:false, tr:false});
+
+// ---------- screens ----------
+function shell(inner, sub){
+  return `<header class="top"><div class="brand">فاستبقوا الخيرات</div><div class="sub">${sub||"مسابقة رجب وشعبان ورمضان · دورات القرآن"}</div><div class="hijri">${hijri(today())}</div></header>${inner}`;
+}
+
+function home(){
+  const s = store.get();
+  if (s && s.role==="s") return student();
+  if (s && s.role==="t") return teacher();
+  if (params.get("h")) return join(params.get("h"));
+  app.innerHTML = shell(`
+    <p class="ayah">﴿فَاسْتَبِقُوا الْخَيْرَاتِ﴾</p>
+    <p class="hint">صلاة، قرآن، أذكار، صيام… سجّل يومك واجمع النقاط مع حلقتك</p>
+    <button class="btn" id="bs">أنا طالب</button>
+    <button class="btn alt" id="bt">أنا أستاذ</button>
+    <div class="center" style="margin-top:28px"><button class="link" id="ba">الإدارة</button></div>`);
+  $("#bs").onclick = () => join("");
+  $("#bt").onclick = teacherLogin;
+  $("#ba").onclick = adminLogin;
+}
+
+function join(code){
+  app.innerHTML = shell(`<div class="card">
+    <h3>رمز الحلقة</h3>
+    <input class="in" id="code" placeholder="مثال: K7M2Q" value="${esc(code)}" autocapitalize="characters" style="direction:ltr;text-align:center;letter-spacing:4px">
+    <button class="btn" id="go">متابعة</button><div class="err" id="e"></div></div>
+    <div class="center"><button class="link" id="back">رجوع</button></div>`);
+  $("#back").onclick = () => { history.replaceState(null,"",location.pathname); params.delete("h"); home(); };
+  const go = async () => {
+    const c = $("#code").value.trim().toUpperCase(); if (!c) return;
+    $("#go").disabled = true; $("#e").textContent = "";
+    try { const h = await rpc("api_halaqa", {hcode:c}); if (!h) throw new Error(ERR.NO_HALAQA); joinHalaqa(c, h); }
+    catch(e){ $("#e").textContent = e.message; $("#go").disabled = false; }
+  };
+  $("#go").onclick = go;
+  if (code) go();
+}
+
+function joinHalaqa(code, h){
+  let mode = h.students.length ? "old" : "new";
+  const draw = () => {
+    app.innerHTML = shell(`<div class="card"><h3>📖 ${esc(h.name)}</h3>
+      <div class="muted">الأستاذ: ${esc(h.teacher)} · ${esc(h.stage)}</div></div>
+      <div class="tabs"><button id="tn" class="${mode==="new"?"on":""}">طالب جديد</button><button id="to" class="${mode==="old"?"on":""}">عندي حساب</button></div>
+      <div class="card">${mode==="new" ? `
+        <label class="f">اسمك الكامل</label><input class="in" id="nm" autocomplete="off">
+        <label class="f">اختر رمزًا سريًا من ٤ أرقام (احفظه!)</label><input class="in pin" id="p1" inputmode="numeric" maxlength="4" type="password">
+        <label class="f">أعد كتابة الرمز</label><input class="in pin" id="p2" inputmode="numeric" maxlength="4" type="password">
+        <button class="btn" id="go">ابدأ المسابقة</button>` : `
+        <label class="f">اختر اسمك</label><select class="in" id="nm"><option value="">—</option>${h.students.map(n=>`<option>${esc(n)}</option>`).join("")}</select>
+        <label class="f">رمزك السري</label><input class="in pin" id="p1" inputmode="numeric" maxlength="4" type="password">
+        <button class="btn" id="go">دخول</button>
+        <p class="muted">نسيت الرمز؟ اطلب من أستاذك أن يعيّن لك رمزًا جديدًا.</p>`}
+        <div class="err" id="e"></div></div>`);
+    $("#tn").onclick = () => { mode="new"; draw(); };
+    $("#to").onclick = () => { mode="old"; draw(); };
+    $("#go").onclick = async () => {
+      const nm = $("#nm").value.trim(), p1 = latin($("#p1").value);
+      $("#e").textContent = "";
+      if (mode==="new"){
+        if (nm.split(/\s+/).length < 2) return $("#e").textContent = "اكتب اسمك واسم عائلتك";
+        if (!/^\d{4}$/.test(p1)) return $("#e").textContent = ERR.BAD_PIN_FORMAT;
+        if (p1 !== latin($("#p2").value)) return $("#e").textContent = "الرمزان غير متطابقين";
+      } else if (!nm) return $("#e").textContent = "اختر اسمك";
+      $("#go").disabled = true;
+      try {
+        const r = await rpc(mode==="new" ? "api_register" : "api_login", {hcode:code, sname:nm, spin:p1});
+        store.set({role:"s", sid:r.id, pin:p1, code});
+        history.replaceState(null,"",location.pathname); params.delete("h");
+        student();
+      } catch(e){ $("#e").textContent = e.message; $("#go").disabled = false; }
+    };
+  };
+  draw();
+}
+
+// ---------- student ----------
+let S = null; // state
+async function student(){
+  const ss = store.get();
+  app.innerHTML = shell(`<div class="center" style="padding:40px"><span class="spin"></span></div>`);
+  S = {tab:"day", day:today(), me:null, data:{}, saving:false};
+  try { await loadMe(); } catch(e){
+    if (e.message === ERR.BAD_PIN){ store.clear(); return home(); }
+    app.innerHTML = shell(`<div class="card center"><p>${esc(e.message)}</p><button class="btn" onclick="student()">إعادة المحاولة</button></div>`); return;
+  }
+  drawStudent();
+}
+async function loadMe(){
+  const ss = store.get();
+  const me = await rpc("api_me", {sid:ss.sid, spin:ss.pin, d:today()});
+  S.me = me;
+  S.data[today()] = Object.assign(blank(), me.today && me.today.data || {});
+  S.data[yday()]  = Object.assign(blank(), me.yesterday && me.yesterday.data || {});
+}
+function myRank(){ const b = S.me.board||[]; const i = b.findIndex(x=>x.me); return i<0 ? "-" : i+1; }
+function drawStudent(){
+  const me = S.me;
+  const head = `<header class="top"><div class="brand">فاستبقوا الخيرات</div>
+    <div class="sub">${esc(me.name)} · ${esc(me.halaqa)}</div><div class="hijri">${hijri(today())}</div>
+    <div class="stats"><div class="stat"><b>${num(me.total)}</b><span>نقاطي</span></div>
+    <div class="stat"><b>${num(me.streak)} 🔥</b><span>أيام متتالية</span></div>
+    <div class="stat"><b>#${num(myRank())}</b><span>ترتيبي</span></div></div></header>
+    <div class="tabs"><button id="t1" class="${S.tab==="day"?"on":""}">يومي</button><button id="t2" class="${S.tab==="rank"?"on":""}">الترتيب</button></div>`;
+  app.innerHTML = head + (S.tab==="day" ? dayView() : rankView());
+  $("#t1").onclick = () => { S.tab="day"; drawStudent(); };
+  $("#t2").onclick = async () => { S.tab="rank"; drawStudent(); };
+  if (S.tab==="day") bindDay(); else bindRank();
+}
+function dayView(){
+  const d = S.day, x = S.data[d], st = S.me.stage, ram = d >= RAMADAN, t = qtarget(st);
+  const prayers = ["الفجر","الظهر","العصر","المغرب","العشاء"];
+  const tog = (k, title, small, dis) => `<div class="tog ${x[k]?"on":""} ${dis?"dis":""}" data-k="${k}"><div class="box">${x[k]?"✓":""}</div><div class="t">${title}${small?`<small>${small}</small>`:""}</div></div>`;
+  let fast = "";
+  if (ram){
+    fast = tog("tr","صلاة التراويح","+١٥ نقطة");
+    if (st==="ابتدائي") fast += tog("s","صمتُ اليوم","+١٥ نقطة");
+  } else fast = tog("s","صيام تطوّع", noFast(d) ? "لا يُصام قبل رمضان بيوم أو يومين" : "الاثنين والخميس والأيام البيض · +١٥", noFast(d));
+  return `<div class="day"><button data-d="${today()}" class="${d===today()?"on":""}">اليوم</button><button data-d="${yday()}" class="${d===yday()?"on":""}">أمس</button></div>
+    <div class="card"><h3>🕌 الصلوات <span class="pts">في وقتها +٤ · جماعة +٢</span></h3>
+      ${prayers.map((n,i)=>`<div class="row"><span class="nm">${n}</span>
+        <button class="chip ${x.p[i]?"on":""}" data-p="${i}">${x.p[i]?"✓ صلّيت":"صلّيت"}</button>
+        <button class="chip j ${x.j[i]?"on":""}" data-j="${i}">${x.j[i]?"✓ جماعة":"جماعة"}</button></div>`).join("")}
+    </div>
+    <div class="card"><h3>📖 القرآن <span class="pts">الهدف ${num(t)} ${t===1?"صفحة":"صفحات"} = ٢٠</span></h3>
+      <div class="step"><button id="qm">−</button><div class="v" id="qv">${num(x.q)}</div><button id="qp">+</button></div>
+      <div class="hint">عدد الصفحات التي قرأتها · كل صفحة زيادة +٢ (حتى ١٠)</div></div>
+    <div class="card"><h3>📿 الأذكار</h3>
+      ${tog("am","أذكار الصباح","+٥")}${tog("pm","أذكار المساء","+٥")}${tog("z","١٠٠ استغفار أو تسبيح","+٥")}</div>
+    <div class="card"><h3>🌙 ${ram?"رمضان":"الصيام"}</h3>${fast}</div>
+    <p class="hint">نقاط التسميع والحفظ يضيفها أستاذك في الحلقة.<br>${mult(d)>1?`نقاط هذا الشهر مضاعفة ×${mult(d)===2?"٢":"١٫٥"}`:"رجب: شهر التدريب. في شعبان النقاط ×١٫٥ وفي رمضان ×٢"}</p>
+    <div class="center"><button class="link" id="out">تسجيل الخروج</button></div>
+    <div class="bar"><div class="in2"><div class="l"><span>نقاط <span id="dl">${d===today()?"اليوم":"أمس"}</span>: <b id="pt"></b></span><span id="sv" class="muted"></span></div><div class="prog"><i id="pg"></i></div><div class="muted" id="gl" style="margin-top:4px;font-size:13px"></div></div></div>`;
+}
+function updateBar(){
+  const d = S.day, b = basePoints(S.data[d], S.me.stage, d), g = b >= GOAL;
+  const est = Math.round((b + (g?10:0)) * mult(d));
+  $("#pt").textContent = num(est);
+  $("#pg").style.width = Math.min(100, b/GOAL*100) + "%";
+  $("#gl").textContent = g ? "🎯 حققت الهدف اليومي! +١٠ ونقاط سلسلة الأيام 🔥" : `الهدف اليومي ${num(GOAL)} نقطة · باقي ${num(GOAL-b)}`;
+}
+let saveT = null;
+function queueSave(){
+  $("#sv").textContent = "…";
+  clearTimeout(saveT);
+  const d = S.day, x = JSON.parse(JSON.stringify(S.data[d]));
+  saveT = setTimeout(async () => {
+    const ss = store.get();
+    try {
+      const r = await rpc("api_save", {sid:ss.sid, spin:ss.pin, d, x});
+      if ($("#sv")) $("#sv").textContent = "✓ حُفظ";
+      const me = await rpc("api_me", {sid:ss.sid, spin:ss.pin, d:today()});
+      S.me = me;
+      const stats = document.querySelectorAll(".stat b");
+      if (stats.length===3){ stats[0].textContent = num(me.total); stats[1].textContent = num(me.streak)+" 🔥"; stats[2].textContent = "#"+num(myRank()); }
+    } catch(e){ if ($("#sv")) $("#sv").textContent = ""; toast(e.message); }
+  }, 700);
+}
+function bindDay(){
+  const x = () => S.data[S.day];
+  document.querySelectorAll(".day button").forEach(b => b.onclick = () => { S.day = b.dataset.d; drawStudent(); });
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const i=+b.dataset.p; x().p[i] = !x().p[i]; if (!x().p[i]) x().j[i] = false; drawStudent(); queueSave(); });
+  document.querySelectorAll("[data-j]").forEach(b => b.onclick = () => { const i=+b.dataset.j; x().j[i] = !x().j[i]; if (x().j[i]) x().p[i] = true; drawStudent(); queueSave(); });
+  document.querySelectorAll(".tog[data-k]").forEach(b => b.onclick = () => { const k=b.dataset.k; x()[k] = !x()[k]; drawStudent(); queueSave(); });
+  $("#qm").onclick = () => { x().q = Math.max(0, x().q-1); $("#qv").textContent = num(x().q); updateBar(); queueSave(); };
+  $("#qp").onclick = () => { x().q = Math.min(604, x().q+1); $("#qv").textContent = num(x().q); updateBar(); queueSave(); };
+  $("#out").onclick = () => { if (confirm("تسجيل الخروج من هذا الجهاز؟")){ store.clear(); home(); } };
+  updateBar();
+  const pend = saveT !== null && $("#sv"); if (pend) $("#sv").textContent = "";
+}
+function rankView(){
+  const me = S.me;
+  const b = (me.board||[]).map((r,i)=>`<div class="rk ${i<3?"m"+(i+1):""} ${r.me?"me":""}"><div class="n">${num(i+1)}</div><div class="nm">${esc(r.name)}</div><div class="p">${num(r.total)}</div></div>`).join("");
+  const h = (me.halaqat||[]).map((r,i)=>`<div class="rk ${i<3?"m"+(i+1):""} ${r.mine?"me":""}"><div class="n">${num(i+1)}</div><div class="nm">${esc(r.name)}<div class="muted">${esc(r.stage)} · ${num(r.n)} طالب</div></div><div class="p">${num(r.avg)}</div></div>`).join("");
+  return `<div class="card"><h3>🏆 حلقتي: ${esc(me.halaqa)}</h3>${b}</div>
+    <div class="card"><h3>🕌 ترتيب الحلقات <span class="pts">متوسط نقاط الطالب</span></h3>${h}</div>
+    <div class="center"><button class="link" id="rf">تحديث</button></div>`;
+}
+function bindRank(){ $("#rf").onclick = async () => { await loadMe(); drawStudent(); }; }
+
+// ---------- teacher ----------
+function teacherLogin(){
+  app.innerHTML = shell(`<div class="card"><h3>دخول الأستاذ</h3>
+    <label class="f">رمز الحلقة</label><input class="in" id="code" style="direction:ltr;text-align:center;letter-spacing:4px" autocapitalize="characters">
+    <label class="f">رمز الأستاذ (٤ أرقام)</label><input class="in pin" id="tp" inputmode="numeric" maxlength="4" type="password">
+    <button class="btn" id="go">دخول</button><div class="err" id="e"></div></div>
+    <div class="center"><button class="link" id="back">رجوع</button></div>`, "صفحة الأستاذ");
+  $("#back").onclick = home;
+  $("#go").onclick = async () => {
+    const code = $("#code").value.trim().toUpperCase(), tp = latin($("#tp").value);
+    $("#go").disabled = true;
+    try { await rpc("api_teacher", {hcode:code, tp, d:today()}); store.set({role:"t", code, tp}); teacher(); }
+    catch(e){ $("#e").textContent = e.message; $("#go").disabled = false; }
+  };
+}
+async function teacher(){
+  const ss = store.get();
+  app.innerHTML = shell(`<div class="center" style="padding:40px"><span class="spin"></span></div>`, "صفحة الأستاذ");
+  let t;
+  try { t = await rpc("api_teacher", {hcode:ss.code, tp:ss.tp, d:today()}); }
+  catch(e){ if (e.message===ERR.BAD_PIN){ store.clear(); return home(); } app.innerHTML = shell(`<div class="card center">${esc(e.message)}<button class="btn" onclick="teacher()">إعادة المحاولة</button></div>`); return; }
+  const link = location.origin + location.pathname + "?h=" + t.code;
+  const msg = `السلام عليكم 🌙\nمسابقة «فاستبقوا الخيرات» لرجب وشعبان ورمضان بدأت!\nادخل من هذا الرابط وسجّل كل يوم صلاتك وقرآنك وأذكارك وصيامك:\n${link}\nرمز الحلقة: ${t.code}`;
+  app.innerHTML = shell(`
+    <div class="card"><h3>📖 ${esc(t.name)}</h3><div class="muted">الأستاذ ${esc(t.teacher)} · ${esc(t.stage)}</div>
+      <label class="f">رمز الحلقة للطلاب</label><div class="codebox">${esc(t.code)}</div>
+      <a class="btn gold" style="text-align:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank">إرسال الرابط على واتساب</a>
+      <button class="btn alt" id="cp">نسخ الرابط</button></div>
+    <div class="card"><h3>الطلاب (${num(t.students.length)}) <span class="pts">اضغط على الاسم لإضافة نقاط</span></h3>
+      ${t.students.length ? t.students.map((s,i)=>`<div class="rk" data-s="${i}" style="cursor:pointer"><div class="n">${num(i+1)}</div>
+        <div class="nm">${esc(s.name)}<div class="muted">اليوم: ${s.today==null?"لم يسجّل":num(s.today)} · أمس: ${s.yesterday==null?"—":num(s.yesterday)}${s.bonus_today?` · من الأستاذ اليوم: ${num(s.bonus_today)}`:""}</div></div>
+        <div class="p">${num(s.total)}</div></div>`).join("") : `<p class="muted">لم يسجّل أي طالب بعد. أرسل الرابط لمجموعة الحلقة.</p>`}
+    </div>
+    <div class="center"><button class="link" id="rf">تحديث</button> · <button class="link" id="out">خروج</button></div>`, "صفحة الأستاذ");
+  $("#cp").onclick = async () => { try{ await navigator.clipboard.writeText(msg); toast("تم النسخ ✓"); }catch(e){ prompt("انسخ الرابط:", link); } };
+  $("#rf").onclick = teacher;
+  $("#out").onclick = () => { store.clear(); home(); };
+  document.querySelectorAll("[data-s]").forEach(el => el.onclick = () => studentSheet(t.students[+el.dataset.s]));
+}
+function studentSheet(s){
+  const ss = store.get();
+  const el = document.createElement("div"); el.className = "sheet";
+  el.innerHTML = `<div class="c"><h3 style="margin:0 0 4px">${esc(s.name)}</h3><div class="muted">المجموع: ${num(s.total)}</div>
+    <label class="f">نقاط من الأستاذ</label>
+    <div>${[["تسميع ممتاز",10],["حفظ جديد",20],["حضور الحلقة",5],["تميّز",5],["مخالفة",-5]].map(([r,p])=>`<button class="btn small ${p<0?"alt":""}" data-b="${p}" data-r="${r}">${r} ${p>0?"+":""}${num(p)}</button>`).join("")}</div>
+    <label class="f">رمز سري جديد للطالب (إذا نسيه)</label>
+    <div style="display:flex;gap:8px"><input class="in pin" id="np" inputmode="numeric" maxlength="4" style="flex:1"><button class="btn small" id="rp">تعيين</button></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn alt" id="cl" style="flex:2">إغلاق</button><button class="btn alt" id="rm" style="flex:1;color:var(--red);border-color:var(--red)">حذف</button></div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  el.onclick = e => { if (e.target===el) close(); };
+  el.querySelector("#cl").onclick = close;
+  el.querySelectorAll("[data-b]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { await rpc("api_bonus", {hcode:ss.code, tp:ss.tp, sid:s.id, pts:+b.dataset.b, why:b.dataset.r, d:today()}); toast("أُضيفت ✓"); close(); teacher(); }
+    catch(e){ toast(e.message); b.disabled = false; }
+  });
+  el.querySelector("#rp").onclick = async () => {
+    const p = latin(el.querySelector("#np").value);
+    try { await rpc("api_reset_pin", {hcode:ss.code, tp:ss.tp, sid:s.id, newpin:p}); toast("تم تعيين الرمز ✓"); close(); }
+    catch(e){ toast(e.message); }
+  };
+  el.querySelector("#rm").onclick = async () => {
+    if (!confirm(`حذف ${s.name} وكل نقاطه نهائيًا؟`)) return;
+    try { await rpc("api_remove", {hcode:ss.code, tp:ss.tp, sid:s.id}); toast("تم الحذف"); close(); teacher(); }
+    catch(e){ toast(e.message); }
+  };
+}
+
+// ---------- admin ----------
+function adminLogin(){
+  app.innerHTML = shell(`<div class="card"><h3>الإدارة</h3>
+    <label class="f">رمز الإدارة</label><input class="in" id="ac" style="direction:ltr;text-align:center;letter-spacing:3px" autocapitalize="characters">
+    <button class="btn" id="go">دخول</button><div class="err" id="e"></div></div>
+    <div class="center"><button class="link" id="back">رجوع</button></div>`, "الإدارة");
+  $("#back").onclick = home;
+  $("#go").onclick = async () => {
+    const ac = $("#ac").value.trim().toUpperCase();
+    try { await rpc("api_admin", {ac}); sessionStorage.setItem("ac", ac); admin(); } catch(e){ $("#e").textContent = e.message; }
+  };
+}
+async function admin(){
+  const ac = sessionStorage.getItem("ac");
+  let list;
+  try { list = await rpc("api_admin", {ac}); } catch(e){ return adminLogin(); }
+  const base = location.origin + location.pathname;
+  app.innerHTML = shell(`
+    <div class="card"><h3>➕ حلقة جديدة</h3>
+      <label class="f">اسم الحلقة</label><input class="in" id="hn">
+      <label class="f">المرحلة</label><select class="in" id="st"><option>ابتدائي</option><option>متوسط</option><option>ثانوي</option><option>جامعي</option><option>أساتذة</option></select>
+      <label class="f">القطاع</label><input class="in" id="sc" list="secs"><datalist id="secs">${[...new Set(list.map(r=>r.sector).filter(Boolean))].map(s=>`<option>${esc(s)}</option>`).join("")}</datalist>
+      <label class="f">اسم الأستاذ</label><input class="in" id="tn">
+      <label class="f">رمز الأستاذ (٤ أرقام يعطيه للأستاذ)</label><input class="in pin" id="tp" inputmode="numeric" maxlength="4">
+      <button class="btn" id="mk">إنشاء</button><div class="err" id="e"></div></div>
+    <div class="card"><h3>الحلقات (${num(list.length)})</h3>
+      ${list.map(r=>`<div class="rk"><div class="nm">${esc(r.name)} <span class="muted">· ${esc(r.stage)} · ${esc(r.sector||"")}</span>
+        <div class="muted">الأستاذ ${esc(r.teacher)} · ${num(r.n)} طالب · متوسط ${num(r.avg)}</div>
+        <div class="muted" style="direction:ltr;text-align:right">${esc(r.code)} · <a href="${base}?h=${esc(r.code)}">${esc(base)}?h=${esc(r.code)}</a></div></div></div>`).join("") || `<p class="muted">لا توجد حلقات بعد.</p>`}
+    </div>
+    <div class="center"><button class="link" id="out">خروج</button></div>`, "الإدارة");
+  $("#out").onclick = () => { sessionStorage.removeItem("ac"); home(); };
+  $("#mk").onclick = async () => {
+    const a = {ac, hname:$("#hn").value, stg:$("#st").value, sec:$("#sc").value, tname:$("#tn").value, tp:latin($("#tp").value)};
+    if (!a.hname.trim() || !a.tname.trim()) return $("#e").textContent = "اكتب اسم الحلقة واسم الأستاذ";
+    try { const r = await rpc("api_new_halaqa", a); toast("أُنشئت الحلقة: " + r.code); admin(); } catch(e){ $("#e").textContent = e.message; }
+  };
+}
+
+if (location.hash === "#admin") adminLogin(); else home();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
